@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Грильера Дейли — Гастробистро, мангал и пиццерия в Скотном (А-121 • КП Александрийский парк)</title>
+  <meta name="description" content="Ремесленная пицца, бургеры с мраморной говядиной на мангале, шашлык, завтраки и кофе на песке в д. Скотное (Верхний пер., 13). Быстрая доставка без комиссий в Александрийский парк, Yolkki Village, Рождественский квартал, Шотландию и самовывоз с трассы А-121." />
+  <meta property="og:title" content="Грильера Дейли — Гастробистро & Мангал у Сортавалы" />
+  <meta property="og:description" content="Полное меню зала, доставка по соседним КП и ЖК без минималки 1 899 ₽ и предзаказ горячих блюд к приезду с трассы А-121." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/menu/khachapuri.jpg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__left">
+        <span class="status-dot" id="kitchenStatus">Кухня работает · 11:00–22:00</span>
+        <span>д. Скотное, Верхний пер., 13 · въезд в КП «Александрийский парк»</span>
+      </div>
+      <div class="topbar__right">
+        <a href="tel:+79522054080">+7 (952) 205-40-80</a>
+        <a href="https://t.me/feromonchef" target="_blank" rel="noopener">Telegram шефа @feromonchef</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="Грильера Дейли — на главную">
+        <span class="brand__name">ГРИЛЬЕРА ДЕЙЛИ</span>
+        <span class="brand__sub">Гастробистро &amp; Мангал · Скотное</span>
+      </a>
+
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a href="#craft">О кухне</a>
+        <a href="#menu">Меню</a>
+        <a href="#offers">Сеты и 2=1</a>
+        <a href="#atmosphere">Атмосфера</a>
+        <a href="#reviews">Отзывы 4.8</a>
+        <a href="#zones">Доставка и маршрут</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="zone-pill" id="headerZoneBtn" type="button" title="Выбрать посёлок доставки">
+          <span>Зона:</span>
+          <span class="zone-pill__tag" id="headerZoneName">Александрийский парк</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+
+        <button class="cart-btn" id="openCartBtn" type="button" aria-label="Открыть корзину">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="cart-btn__label">Заказ</span>
+          <span class="cart-btn__count" id="headerCartCount">0</span>
+          <span id="headerCartTotal">0 ₽</span>
+        </button>
+
+        <button class="burger-btn" id="openMobileNavBtn" type="button" aria-label="Открыть меню навигации">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__backdrop" aria-hidden="true">
+        <img src="assets/img/menu/khachapuri.jpg" alt="" />
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__badge-row">
+            <span class="eyebrow">Скотное · Развязка А-121 «Сортавала»</span>
+            <span class="rating-chip"><strong>4.8 ★</strong> Яндекс Карты · 25 оценок</span>
+          </div>
+
+          <h1 class="hero__title">
+            Авторский <em>мангал</em>, ремесленная пицца и кофе на песке
+          </h1>
+
+          <p class="hero__subtitle">
+            Камерное гастробистро на въезде в КП «Александрийский парк» рядом с пунктом OZON.
+            Заказывайте напрямую по честной цене зала: возим в ближайшие коттеджные посёлки и ЖК
+            без комиссий агрегаторов или собираем горячим к вашему подъезду с трассы.
+          </p>
+
+          <div class="hero__ctas">
+            <a href="#menu" class="btn btn--primary">Открыть меню и заказать</a>
+            <button class="btn btn--outline" id="heroPickupBtn" type="button">
+              Заберу по пути (А-121 / OZON)
+            </button>
+          </div>
+
+          <div class="hero__facts">
+            <div>
+              <div class="hero-fact__num">5–20 мин</div>
+              <div class="hero-fact__label">доставка в Александрийский парк, Yolkki Village и Шотландию</div>
+            </div>
+            <div>
+              <div class="hero-fact__num">Без сбора 5%</div>
+              <div class="hero-fact__label">и без минималки 1 899 ₽ при прямом заказе с сайта</div>
+            </div>
+            <div>
+              <div class="hero-fact__num">Полное меню</div>
+              <div class="hero-fact__label">включая утренние завтраки, том-ям, френч-доги и кофе на песке</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-showcase" aria-label="Фирменное блюдо">
+          <div class="hero-float">
+            <img class="hero-float__img" src="assets/img/uploaded/syrniki.jpg" alt="Сырники со сгущёнкой и лаймом" />
+            <div>
+              <div class="hero-float__kicker">Эксклюзив сайта и зала</div>
+              <div class="hero-float__text">Завтраки, сырники и кофе на песке с 11:00</div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card__media">
+              <img id="heroShowcaseImg" src="assets/img/uploaded/khachapuri-hero.jpg" alt="Хачапури по-аджарски и чай у панорамного окна" />
+              <div class="hero-card__overlay">
+                <span class="hero-card__tag" id="heroShowcaseTag">Тёплый зал и терраса</span>
+                <h2 class="hero-card__title" id="heroShowcaseTitle">Хачапури по-аджарски на доске</h2>
+                <p class="hero-card__desc" id="heroShowcaseDesc">
+                  Тягучая моцарелла и фета, сливочное масло, деревенский желток и хрустящие бортики из печи.
+                </p>
+              </div>
+            </div>
+            <div class="hero-card__footer">
+              <div>
+                <span class="hero-card__price" id="heroShowcasePrice">690 ₽</span>
+                <span style="font-size:0.8rem; color:var(--text-light-muted); margin-left:8px;" id="heroShowcaseWeight">450 г</span>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn btn--outline btn--sm" id="heroSwitchBtn" type="button">Другой хит ↻</button>
+                <button class="btn btn--gold btn--sm" id="heroAddBtn" type="button">+ В заказ</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Marquee Strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__item">МРАМОРНАЯ ГОВЯДИНА НА УГЛЯХ</div>
+        <div class="marquee__item">КОФЕ В ДЖЕЗВЕ НА ПЕСКЕ</div>
+        <div class="marquee__item">КП АЛЕКСАНДРИЙСКИЙ ПАРК</div>
+        <div class="marquee__item">ЖК YOLKKI VILLAGE</div>
+        <div class="marquee__item">РОЖДЕСТВЕНСКИЙ КВАРТАЛ</div>
+        <div class="marquee__item">ЖК ШОТЛАНДИЯ</div>
+        <div class="marquee__item">ПРЕДЗАКАЗ С ТРАССЫ А-121</div>
+        <div class="marquee__item">МАРГАРИТА 2=1 ЗА 690 ₽</div>
+        <div class="marquee__item">МРАМОРНАЯ ГОВЯДИНА НА УГЛЯХ</div>
+        <div class="marquee__item">КОФЕ В ДЖЕЗВЕ НА ПЕСКЕ</div>
+        <div class="marquee__item">КП АЛЕКСАНДРИЙСКИЙ ПАРК</div>
+        <div class="marquee__item">ЖК YOLKKI VILLAGE</div>
+        <div class="marquee__item">РОЖДЕСТВЕНСКИЙ КВАРТАЛ</div>
+        <div class="marquee__item">ЖК ШОТЛАНДИЯ</div>
+        <div class="marquee__item">ПРЕДЗАКАЗ С ТРАССЫ А-121</div>
+        <div class="marquee__item">МАРГАРИТА 2=1 ЗА 690 ₽</div>
+      </div>
+    </div>
+
+    <!-- Direct Ordering Pillars (Warm Linen) -->
+    <section class="linen-band pillars">
+      <div class="container">
+        <div class="pillars__head">
+          <div>
+            <span class="eyebrow eyebrow--dark">Прямой сервис бистро</span>
+            <h2 class="section-title section-title--dark">Почему гости заказывают <em>напрямую на сайте</em></h2>
+          </div>
+          <a href="#zones" class="btn btn--outline-dark btn--sm">Условия по вашему посёлку →</a>
+        </div>
+
+        <div class="pillars__grid">
+          <article class="pillar-card">
+            <div class="pillar-card__num">01</div>
+            <h3 class="pillar-card__title">Полное меню зала онлайн</h3>
+            <p class="pillar-card__text">
+              Завтраки с яйцом пашот, сырники с лаймовой цедрой, том-ям, френч-доги и кофе на песке — всё, чего нет в приложениях доставки.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-card__num">02</div>
+            <h3 class="pillar-card__title">Свой курьер по соседним КП</h3>
+            <p class="pillar-card__text">
+              Доставляем даже на соседние улицы Скотного, в Александрийский парк, Yolkki Village, Рождественский квартал и Шотландию — от 600 ₽, без «слепых зон».
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-card__num">03</div>
+            <h3 class="pillar-card__title">Горячее точно к заезду с А-121</h3>
+            <p class="pillar-card__text">
+              Едете домой с Сортавалы или идёте за посылкой в соседний OZON — оформляйте предзаказ ко времени и забирайте без ожидания на кассе.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-card__num">04</div>
+            <h3 class="pillar-card__title">Цены без сервисных сборов</h3>
+            <p class="pillar-card__text">
+              Никаких +5% к чеку и переплат посредникам. Плюс прямая акция «Маргарита 2=1» и живое подтверждение наличия на кухне.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft & Kitchen Philosophy (Dark Charcoal) -->
+    <section class="craft" id="craft">
+      <div class="container craft__grid">
+        <div class="craft__collage">
+          <div class="craft__img craft__img--tall">
+            <img src="assets/img/menu/shashlyk-pork.jpg" alt="Шашлык из свиной шеи на лаваше с маринованным луком" loading="lazy" />
+          </div>
+          <div class="craft__img craft__img--sq">
+            <img src="assets/img/menu/burger-julienne.jpg" alt="Бургер с мраморной говядиной и грибным жюльеном" loading="lazy" />
+          </div>
+          <div class="craft__img craft__img--sq">
+            <img src="assets/img/menu/salad-eggplant.jpg" alt="Хрустящие баклажаны с узбекскими томатами" loading="lazy" />
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Ремесленный подход шефа</span>
+          <h2 class="section-title">Ресторанная кухня среди <em>берёз Всеволожского района</em></h2>
+          <p class="section-lead">
+            За кулисами «Грильеры Дейли» — опыт петербургской ресторанной школы и честная работа с продуктом.
+            Мы не держим заготовки неделями: мраморную котлету и шашлык снимаем с живых берёзовых углей, тесто тянем вручную, а соусы варим сами.
+          </p>
+
+          <div class="craft__list">
+            <div class="craft-feature">
+              <div class="craft-feature__title">Живой огонь мангала</div>
+              <p class="craft-feature__desc">Мраморная говядина в бургерах, рубленый люля-кебаб и свиная шея с дымком настоящего угля.</p>
+            </div>
+            <div class="craft-feature">
+              <div class="craft-feature__title">Авторские акценты вкуса</div>
+              <p class="craft-feature__desc">Пицца с лососем, цедрой лайма и устричным соусом; томлёное рёберное мясо и узбекские томаты.</p>
+            </div>
+            <div class="craft-feature">
+              <div class="craft-feature__title">Кофе на горячем песке</div>
+              <p class="craft-feature__desc">Томим в турке на песке — гости специально сворачивают с Новоприозерского шоссе ради этой чашки.</p>
+            </div>
+            <div class="craft-feature">
+              <div class="craft-feature__title">Уютный зал и сервис</div>
+              <p class="craft-feature__desc">Панорамные окна, бесплатная парковка, летняя терраса и тёплые чистые уборные для всей семьи.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu Section (Warm Linen) -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="menu-header">
+          <div>
+            <span class="eyebrow eyebrow--dark">Полная карта кухни</span>
+            <h2 class="section-title section-title--dark">Меню <em>зала и доставки</em></h2>
+            <p class="section-lead section-lead--dark">
+              Выберите блюда с фото, добавьте соусы или степень прожарки и оформите доставку по КП или самовывоз ко времени.
+            </p>
+          </div>
+
+          <div class="menu-mode-switch" role="group" aria-label="Быстрый подбор по настроению">
+            <button class="mode-btn is-active" data-mood="all" type="button">Всё сразу</button>
+            <button class="mode-btn" data-mood="hit" type="button">Хиты 100%</button>
+            <button class="mode-btn" data-mood="grill" type="button">С огня и мангала</button>
+            <button class="mode-btn" data-mood="morning" type="button">Утро и завтраки</button>
+            <button class="mode-btn" data-mood="budget" type="button">До 700 ₽</button>
+          </div>
+        </div>
+
+        <div class="menu-controls">
+          <div class="menu-controls__row">
+            <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Категории меню"></div>
+
+            <label class="menu-search">
+              <span class="sr-only">Поиск по меню</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="menuSearchInput" type="search" placeholder="Поиск: пицца, жюльен, лосось..." />
+            </label>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+
+        <!-- Complete Hall Menu Ledger -->
+        <div class="ledger-box" id="hallLedgerSection">
+          <div class="ledger-box__head">
+            <div>
+              <span class="eyebrow eyebrow--dark">Карта зала и утреннего бистро</span>
+              <h3 class="ledger-box__title">Дополнительные завтраки, супы, френч-доги, пасты и кофе на песке</h3>
+            </div>
+            <p style="margin:0; font-size:0.86rem; color:var(--text-dark-muted); max-width:44ch;">
+              Все позиции из бумажного меню нашего зала — нажимайте «+», чтобы добавить прямо в заказ или в самовывоз по пути.
+            </p>
+          </div>
+
+          <div class="ledger-groups" id="hallLedgerGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers & Combos (Dark Ember) -->
+    <section class="offers" id="offers">
+      <div class="container">
+        <span class="eyebrow">Спецпредложения напрямую</span>
+        <h2 class="section-title">Выгодные акции и <em>сеты для компании</em></h2>
+        <p class="section-lead">
+          Собранные комбинации для ужина в коттедже, утреннего заезда или остановки в пути по Сортавале.
+        </p>
+
+        <div class="offers__grid" id="offersGrid"></div>
+      </div>
+    </section>
+
+    <!-- Atmosphere Mosaic (Dark Charcoal) -->
+    <section class="atmosphere" id="atmosphere">
+      <div class="container">
+        <span class="eyebrow">Верхний переулок, 13</span>
+        <h2 class="section-title">Атмосфера <em>загородного бистро</em></h2>
+        <p class="section-lead">
+          Деревянно-стеклянный павильон среди берёз на въезде в «Александрийский парк» — уютно согреться за столиком у окна или перекусить на летней веранде.
+        </p>
+
+        <div class="gallery-grid">
+          <figure class="gallery-tile gallery-tile--wide">
+            <img src="assets/img/uploaded/khachapuri-hero.jpg" alt="Столик у панорамного окна с хачапури по-аджарски и чайником чая" loading="lazy" />
+            <figcaption class="gallery-tile__caption">
+              <strong>Тёплый зал у панорамных окон</strong>
+              <span>Льняные скатерти, живой свет гирлянд, чай в стеклянном чайнике и свежевыпеченный хачапури</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-tile gallery-tile--narrow">
+            <img src="assets/img/uploaded/exterior-pavilion.jpg" alt="Павильон Грильера Дейли среди берёз на въезде в Александрийский парк" loading="lazy" />
+            <figcaption class="gallery-tile__caption">
+              <strong>Удобный заезд с А-121 и парковка</strong>
+              <span>Свободный подъезд со стороны Сортавалы, рядом с въездом в КП «Александрийский парк»</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-tile gallery-tile--third">
+            <img src="assets/img/uploaded/terrace-pizza-tea.jpg" alt="Веранда бистро рядом с ПВЗ OZON" loading="lazy" />
+            <figcaption class="gallery-tile__caption">
+              <strong>Терраса у ПВЗ OZON</strong>
+              <span>Столики на свежем воздухе для соседей, байкеров и гостей посёлка</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-tile gallery-tile--third">
+            <img src="assets/img/uploaded/english-breakfast.jpg" alt="Большой английский завтрак" loading="lazy" />
+            <figcaption class="gallery-tile__caption">
+              <strong>Полноценные завтраки</strong>
+              <span>От домашней каши и сырников с лаймом до большого английского завтрака</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-tile gallery-tile--third">
+            <img src="assets/img/uploaded/pizza-teriyaki.jpg" alt="Пицца Курица-терияки на деревянной доске" loading="lazy" />
+            <figcaption class="gallery-tile__caption">
+              <strong>Подача с пылу, с жару</strong>
+              <span>На деревянной доске в зале или в термоупаковке навынос и с курьером</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section (Warm Linen) -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="reviews__top">
+          <div>
+            <span class="eyebrow eyebrow--dark">Репутация в районе</span>
+            <h2 class="section-title section-title--dark">Что говорят <em>соседи и гости с трассы</em></h2>
+          </div>
+
+          <div class="rating-summary">
+            <div class="rating-summary__score">4.8</div>
+            <div>
+              <div style="font-weight:800; font-size:0.96rem;">Яндекс Карты · 25 оценок</div>
+              <div style="font-size:0.82rem; color:var(--text-dark-muted);">Реальные отзывы гостей о кухне, кофе на песке и скорости отдачи</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews__grid" id="reviewsGrid"></div>
+
+        <div style="margin-top:32px; display:flex; justify-content:center;">
+          <a href="https://yandex.ru/maps/?ll=30.372973%2C60.175348&mode=poi&poi%5Bpoint%5D=30.375692%2C60.173966&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D177446662732&z=15" target="_blank" rel="noopener" class="btn btn--outline-dark">
+            Смотреть все отзывы на Яндекс Картах →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Zones & Map (Dark Void) -->
+    <section class="zones-section" id="zones">
+      <div class="container">
+        <span class="eyebrow">Логистика без агрегаторов</span>
+        <h2 class="section-title">Зоны прямой доставки и <em>маршрут в бистро</em></h2>
+        <p class="section-lead">
+          Нажмите на ваш коттеджный посёлок или ЖК — условия бесплатной доставки сразу применятся к вашей корзине.
+        </p>
+
+        <div class="zones__grid">
+          <div class="zone-list" id="zoneList"></div>
+
+          <div class="location-card">
+            <div class="location-card__map" id="vectorMapWrap">
+              <div class="map-coords-pill">60.173966, 30.375692 · Верхний пер., 13</div>
+              <svg class="vector-map" viewBox="0 0 640 340" role="img" aria-label="Схема проезда с трассы А-121 и зоны доставки вокруг д. Скотное">
+                <defs>
+                  <radialGradient id="cafeGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#C96432" stop-opacity="0.55" />
+                    <stop offset="100%" stop-color="#C96432" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- Background & Terrain -->
+                <rect width="640" height="340" fill="#121613" />
+                <g stroke="rgba(214,167,96,0.06)" stroke-width="1">
+                  <line x1="0" y1="68" x2="640" y2="68" /><line x1="0" y1="136" x2="640" y2="136" />
+                  <line x1="0" y1="204" x2="640" y2="204" /><line x1="0" y1="272" x2="640" y2="272" />
+                  <line x1="128" y1="0" x2="128" y2="340" /><line x1="256" y1="0" x2="256" y2="340" />
+                  <line x1="384" y1="0" x2="384" y2="340" /><line x1="512" y1="0" x2="512" y2="340" />
+                </g>
+                <!-- Pine/Birch Woods -->
+                <path d="M0 0 H100 V150 C60 140 30 170 0 165 Z" fill="#18221B" />
+                <path d="M470 0 H640 V240 C585 220 530 180 480 120 Z" fill="#18221B" />
+                <path d="M350 220 C410 210 530 230 640 265 V340 H330 Z" fill="#161F18" />
+
+                <!-- Highway A-121 Sortavala (Vertical) & Cloverleaf -->
+                <path d="M118 0 V340" stroke="#2D3430" stroke-width="14" />
+                <path d="M118 0 V340" stroke="#D6A760" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="7 6" />
+                <circle cx="118" cy="186" r="24" fill="none" stroke="#363C37" stroke-width="6" />
+                <circle cx="88" cy="166" r="14" fill="none" stroke="#2E3530" stroke-width="4" />
+                <circle cx="148" cy="206" r="14" fill="none" stroke="#2E3530" stroke-width="4" />
+
+                <!-- Road 41K-065 & Village Roads -->
+                <path d="M0 176 C90 178 185 186 300 202 C410 218 525 224 640 218" fill="none" stroke="#2D3430" stroke-width="9" />
+                <path d="M0 176 C90 178 185 186 300 202 C410 218 525 224 640 218" fill="none" stroke="#D6A760" stroke-opacity="0.38" stroke-width="1.2" />
+                <path d="M230 50 L256 196 M405 215 L360 330 M240 120 H445" fill="none" stroke="#262C28" stroke-width="4" />
+
+                <!-- Highway Label -->
+                <rect x="64" y="24" width="108" height="22" rx="11" fill="#1A1714" stroke="rgba(214,167,96,0.4)" />
+                <text x="118" y="39" text-anchor="middle" fill="#D6A760" font-family="Manrope, sans-serif" font-size="10" font-weight="700">Трасса А-121 · Сортавала</text>
+
+                <!-- Interactive Neighborhood Pins -->
+                <g class="map-pin" data-select-zone="yolkki">
+                  <circle cx="220" cy="118" r="6" fill="#223529" stroke="#D6A760" stroke-width="2" />
+                  <rect x="148" y="84" width="114" height="24" rx="12" fill="#161310" stroke="rgba(246,240,231,0.2)" />
+                  <text x="205" y="100" text-anchor="middle" fill="#F6F0E7" font-family="Manrope, sans-serif" font-size="10" font-weight="600">Yolkki Village</text>
+                </g>
+
+                <g class="map-pin" data-select-zone="rozhdestvo">
+                  <circle cx="332" cy="126" r="6" fill="#223529" stroke="#D6A760" stroke-width="2" />
+                  <rect x="274" y="92" width="144" height="24" rx="12" fill="#161310" stroke="rgba(246,240,231,0.2)" />
+                  <text x="346" y="108" text-anchor="middle" fill="#F6F0E7" font-family="Manrope, sans-serif" font-size="10" font-weight="600">Рождественский кв-л</text>
+                </g>
+
+                <g class="map-pin" data-select-zone="shotlandia">
+                  <circle cx="512" cy="86" r="6" fill="#223529" stroke="#D6A760" stroke-width="2" />
+                  <rect x="448" y="52" width="124" height="24" rx="12" fill="#161310" stroke="rgba(246,240,231,0.2)" />
+                  <text x="510" y="68" text-anchor="middle" fill="#F6F0E7" font-family="Manrope, sans-serif" font-size="10" font-weight="600">ЖК Шотландия</text>
+                </g>
+
+                <g class="map-pin" data-select-zone="aleksandr">
+                  <circle cx="372" cy="240" r="6" fill="#223529" stroke="#D6A760" stroke-width="2" />
+                  <rect x="282" y="252" width="174" height="24" rx="12" fill="#161310" stroke="rgba(246,240,231,0.25)" />
+                  <text x="369" y="268" text-anchor="middle" fill="#D6A760" font-family="Manrope, sans-serif" font-size="10" font-weight="700">КП Александрийский парк</text>
+                </g>
+
+                <g class="map-pin" data-select-zone="skotnoe">
+                  <circle cx="212" cy="222" r="5" fill="#223529" stroke="#D6A760" stroke-width="1.5" />
+                  <rect x="134" y="234" width="132" height="22" rx="11" fill="#161310" stroke="rgba(246,240,231,0.16)" />
+                  <text x="200" y="249" text-anchor="middle" fill="#B8AEA0" font-family="Manrope, sans-serif" font-size="10" font-weight="600">Скотное / Касимово</text>
+                </g>
+
+                <!-- Main Restaurant Pin -->
+                <circle cx="404" cy="212" r="46" fill="url(#cafeGlow)" />
+                <circle cx="404" cy="212" r="11" fill="#C96432" stroke="#F6F0E7" stroke-width="2.5" />
+                <rect x="330" y="160" width="178" height="36" rx="10" fill="#1A1714" stroke="#C96432" stroke-width="1.5" />
+                <text x="419" y="176" text-anchor="middle" fill="#F6F0E7" font-family="Manrope, sans-serif" font-size="11" font-weight="800">ГРИЛЬЕРА ДЕЙЛИ</text>
+                <text x="419" y="190" text-anchor="middle" fill="#D6A760" font-family="Manrope, sans-serif" font-size="9.5" font-weight="600">Верхний пер., 13 · рядом ПВЗ OZON</text>
+              </svg>
+              <a class="map-overlay-link" href="https://yandex.ru/maps/?ll=30.372973%2C60.175348&mode=poi&poi%5Bpoint%5D=30.375692%2C60.173966&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D177446662732&z=15" target="_blank" rel="noopener">
+                Живая Яндекс Карта ↗
+              </a>
+            </div>
+
+            <div class="location-card__body">
+              <div>
+                <div class="info-kv__label">Адрес</div>
+                <div class="info-kv__val">д. Скотное, Верхний пер., 13 (въезд в КП «Александрийский парк», у OZON)</div>
+              </div>
+              <div>
+                <div class="info-kv__label">Режим работы</div>
+                <div class="info-kv__val">Ежедневно 11:00–22:00<br /><span style="font-size:0.8rem; color:var(--text-light-muted);">Предзаказ к приезду в любое время</span></div>
+              </div>
+              <div>
+                <div class="info-kv__label">Телефон и заказы</div>
+                <div class="info-kv__val"><a href="tel:+79522054080">+7 (952) 205-40-80</a></div>
+              </div>
+              <div>
+                <div class="info-kv__label">Мессенджеры</div>
+                <div class="info-kv__val">
+                  <a href="https://t.me/feromonchef" target="_blank" rel="noopener" style="color:var(--gold);">Telegram @feromonchef</a> ·
+                  <a href="https://wa.me/79522054080" target="_blank" rel="noopener" style="color:var(--gold);">WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="location-card__actions">
+                <a class="btn btn--primary btn--sm" href="https://yandex.ru/maps/?ll=30.372973%2C60.175348&mode=poi&poi%5Bpoint%5D=30.375692%2C60.173966&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D177446662732&z=15" target="_blank" rel="noopener">
+                  Открыть в Яндекс Картах
+                </a>
+                <a class="btn btn--outline btn--sm" href="yandexnavi://build_route_on_map?lat_to=60.173966&lon_to=30.375692">
+                  Построить маршрут в Навигаторе
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="brand__name" style="font-size:1.7rem;">ГРИЛЬЕРА ДЕЙЛИ</div>
+          <p style="margin:10px 0 0; max-width:44ch; color:var(--text-light-muted);">
+            Авторское гастробистро, мангал и пиццерия во Всеволожском районе. Прямой приём заказов без комиссий агрегаторов — на месте, навынос и с доставкой по соседним посёлкам.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Разделы</h4>
+          <div class="footer__links">
+            <a href="#menu">Полное меню и цены</a>
+            <a href="#hallLedgerSection">Завтраки, супы и кофе на песке</a>
+            <a href="#offers">Акция Маргарита 2=1 и сеты</a>
+            <a href="#zones">Зоны доставки по КП и ЖК</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__title">Связь с заведением</h4>
+          <div class="footer__links">
+            <a href="tel:+79522054080">+7 (952) 205-40-80</a>
+            <a href="https://t.me/feromonchef" target="_blank" rel="noopener">Telegram @feromonchef</a>
+            <a href="https://wa.me/79522054080" target="_blank" rel="noopener">WhatsApp-чат заказа</a>
+            <a href="https://2gis.ru/spb/firm/70000001114013892" target="_blank" rel="noopener">Карточка в 2ГИС</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 Грильера Дейли · д. Скотное, Верхний пер., 13</span>
+        <span>ИП Чмутова Анастасия Александровна · ИНН 550520225670 · ОГРНИП 326554300016460</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="brand__name">ГРИЛЬЕРА ДЕЙЛИ</span>
+      <button class="close-btn" id="closeMobileNavBtn" type="button" aria-label="Закрыть меню">×</button>
+    </div>
+    <nav class="mobile-nav__links" aria-label="Мобильная навигация">
+      <a href="#craft">О кухне</a>
+      <a href="#menu">Меню</a>
+      <a href="#offers">Сеты и 2=1</a>
+      <a href="#atmosphere">Атмосфера</a>
+      <a href="#reviews">Отзывы 4.8 ★</a>
+      <a href="#zones">Доставка по КП и карта</a>
+    </nav>
+    <div style="margin-top:auto; display:flex; flex-direction:column; gap:10px; padding-top:12px;">
+      <button class="btn btn--primary btn--full" id="mobilePickupBtn" type="button">Заберу по пути (А-121 / OZON)</button>
+      <a class="btn btn--outline btn--full" href="tel:+79522054080">Позвонить +7 (952) 205-40-80</a>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Корзина заказа">
+    <div class="drawer__head">
+      <div>
+        <h2 class="drawer__title">Ваш заказ</h2>
+        <div style="font-size:0.78rem; color:var(--text-light-muted);">Напрямую на кухню — без сбора агрегатора</div>
+      </div>
+      <button class="close-btn" id="closeCartBtn" type="button" aria-label="Закрыть корзину">×</button>
+    </div>
+
+    <div class="drawer__body" id="cartBody">
+      <div class="fulfillment-switch" role="group" aria-label="Способ получения">
+        <button type="button" id="modeDeliveryBtn" class="is-active">Доставка в КП</button>
+        <button type="button" id="modePickupBtn">Заберу по пути</button>
+      </div>
+
+      <div class="progress-box" id="deliveryProgressBox"></div>
+
+      <div class="cart-items" id="cartItemsContainer"></div>
+
+      <form class="form-grid" id="checkoutForm">
+        <div id="deliveryFields" class="form-grid">
+          <label class="field-label">
+            Посёлок или ЖК
+            <select class="field-input" id="checkoutZoneSelect"></select>
+          </label>
+          <label class="field-label">
+            Улица, дом / корпус / квартира
+            <input class="field-input" id="checkoutAddressInput" type="text" placeholder="Например: ул. Ленинградская, 14 (или корпус 4, кв. 28)" />
+          </label>
+        </div>
+
+        <div id="pickupFields" class="form-grid" style="display:none;">
+          <label class="field-label">
+            К какому времени приготовить заказ?
+            <select class="field-input" id="pickupTimeSelect">
+              <option value="Как можно быстрее (15–20 мин)">Как можно быстрее (15–20 мин)</option>
+              <option value="Через 30 минут">Через 30 минут</option>
+              <option value="Через 45 минут">Через 45 минут</option>
+              <option value="К открытию в 11:00">К открытию в 11:00</option>
+              <option value="Укажу время в комментарии">Укажу точное время в комментарии</option>
+            </select>
+          </label>
+          <label class="field-label">
+            Комментарий к заезду (марка авто или «иду из OZON»)
+            <input class="field-input" id="pickupNoteInput" type="text" placeholder="Например: Чёрный кроссовер, буду с А-121 / в зале за столиком" />
+          </label>
+        </div>
+
+        <label class="field-label">
+          Ваше имя и телефон
+          <input class="field-input" id="customerPhoneInput" type="tel" required placeholder="+7 (9__) ___-__-__" />
+        </label>
+
+        <label class="field-label">
+          Способ оплаты
+          <select class="field-input" id="paymentSelect">
+            <option value="СБП / перевод при получении">СБП / перевод по QR при получении</option>
+            <option value="Картой курьеру / на кассе">Картой курьеру / на кассе</option>
+            <option value="Наличными">Наличными</option>
+          </select>
+        </label>
+
+        <label class="field-label">
+          Пожелания кухне (аллергия, приборы, сдача)
+          <input class="field-input" id="orderCommentInput" type="text" placeholder="На 2 персоны, без лука, аллергия на..." />
+        </label>
+      </form>
+
+      <!-- Confirmation Ticket -->
+      <div id="orderReceiptBox" style="display:none; padding:18px; border-radius:14px; background:#1e2620; border:1px solid rgba(72,184,120,0.4);">
+        <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.12em; color:#77d69e; font-weight:700;">Заказ сформирован</div>
+        <h3 style="margin:6px 0 8px; font-family:var(--font-serif); font-size:1.55rem;" id="receiptNumber">Заказ #GD-1042</h3>
+        <pre id="receiptSummary" style="white-space:pre-wrap; font-family:var(--font-sans); font-size:0.82rem; color:var(--text-light); background:rgba(0,0,0,0.28); padding:12px; border-radius:10px; margin:0 0 14px;"></pre>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <a id="sendTelegramBtn" target="_blank" rel="noopener" class="btn btn--primary btn--full btn--sm">Отправить заказ в Telegram</a>
+          <a id="sendWhatsappBtn" target="_blank" rel="noopener" class="btn btn--gold btn--full btn--sm">Отправить заказ в WhatsApp</a>
+          <button id="copyReceiptBtn" type="button" class="btn btn--outline btn--full btn--sm">Скопировать текст заказа</button>
+          <button id="newOrderBtn" type="button" class="btn btn--outline btn--sm" style="margin-top:4px;">Собрать ещё заказ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer__foot" id="cartFooter">
+      <div class="totals-row">
+        <span>Блюда (<span id="footCount">0</span>)</span>
+        <span id="footSubtotal">0 ₽</span>
+      </div>
+      <div class="totals-row">
+        <span id="footDeliveryLabel">Доставка</span>
+        <span id="footDeliveryCost">0 ₽</span>
+      </div>
+      <div class="totals-row totals-row--grand">
+        <span>Итого к оплате</span>
+        <span id="footGrandTotal">0 ₽</span>
+      </div>
+      <button class="btn btn--primary btn--full" id="submitOrderBtn" type="button">Оформить заказ</button>
+    </div>
+  </aside>
+
+  <!-- Dish Detail & Modifiers Modal -->
+  <div class="modal" id="dishModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="modal__dialog">
+      <button class="close-btn" id="closeDishModalBtn" type="button" aria-label="Закрыть карточку" style="position:absolute; top:14px; right:14px; z-index:4; background:rgba(14,12,10,0.72);">×</button>
+      <div class="modal__dish-grid" id="dishModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Delivery Zone Picker Modal -->
+  <div class="modal" id="zoneModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Выбор зоны доставки">
+    <div class="modal__dialog" style="padding:26px; max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-family:var(--font-serif); font-size:1.8rem;">Куда доставить?</h3>
+        <button class="close-btn" id="closeZoneModalBtn" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <p style="margin:0 0 18px; font-size:0.88rem; color:var(--text-light-muted);">
+        Возим своим курьером напрямую из Скотного — без сервисного сбора агрегатора.
+      </p>
+      <div class="zone-list" id="modalZoneList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
