@@ -26,7 +26,7 @@ window.GRILIERA_DATA = {
       id: "aleksandr",
       name: "КП «Александрийский парк»",
       short: "Александрийский парк",
-      eta: "5–15 мин · соседний въезд",
+      eta: "35–45 мин · 5–10 мин в пути (без учёта готовки)",
       fee: 150,
       freeFrom: 900,
       minOrder: 600,
@@ -36,7 +36,7 @@ window.GRILIERA_DATA = {
       id: "yolkki",
       name: "ЖК «Yolkki Village»",
       short: "Yolkki Village",
-      eta: "15–20 мин · своя доставка",
+      eta: "40–50 мин · 10–15 мин в пути (без учёта готовки)",
       fee: 150,
       freeFrom: 1400,
       minOrder: 800,
@@ -46,17 +46,17 @@ window.GRILIERA_DATA = {
       id: "rozhdestvo",
       name: "ЖК «Рождественский квартал»",
       short: "Рождественский квартал",
-      eta: "15–20 мин · своя доставка",
+      eta: "40–50 мин · 10–15 мин в пути (без учёта готовки)",
       fee: 150,
       freeFrom: 1400,
       minOrder: 800,
-      note: "Горячая пицца, бургеры с мангала и завтраки прямо к подъезду."
+      note: "Горячая пицца, бургеры с мангала и завтраки с 11:00 прямо к дому."
     },
     {
       id: "shotlandia",
       name: "ЖК «Шотландия»",
       short: "ЖК Шотландия",
-      eta: "15–25 мин · своя доставка",
+      eta: "45–55 мин · 15–20 мин в пути (без учёта готовки)",
       fee: 200,
       freeFrom: 1600,
       minOrder: 900,
@@ -66,7 +66,7 @@ window.GRILIERA_DATA = {
       id: "skotnoe",
       name: "д. Скотное и Касимово",
       short: "Скотное / Касимово",
-      eta: "20–30 мин · своя доставка",
+      eta: "45–60 мин · 15–25 мин в пути (без учёта готовки)",
       fee: 200,
       freeFrom: 1700,
       minOrder: 900,
@@ -76,12 +76,12 @@ window.GRILIERA_DATA = {
 
   categories: [
     { id: "all", label: "Всё меню" },
-    { id: "pizza", label: "Пицца и хачапури" },
-    { id: "burgers", label: "Бургеры с мангала" },
     { id: "mangal", label: "Мангал и шашлык" },
-    { id: "breakfast", label: "Завтраки" },
-    { id: "pasta", label: "Паста" },
-    { id: "salads", label: "Салаты" }
+    { id: "pizza", label: "Пицца и хачапури" },
+    { id: "burgers", label: "Бургеры и хот-доги" },
+    { id: "breakfast", label: "Завтраки и супы" },
+    { id: "pasta_salads", label: "Паста и салаты" },
+    { id: "drinks", label: "Кофе и напитки" }
   ],
 
   dishes: [
@@ -376,11 +376,11 @@ window.GRILIERA_DATA = {
       modifiers: []
     },
 
-    // --- ЗАВТРАКИ (эксклюзивно возвращены в онлайн из зального меню!) ---
+    // --- ЗАВТРАКИ (эксклюзивно возвращены в онлайн) ---
     {
       id: "breakfast-syrniki",
       category: "breakfast",
-      categoryLabel: "Завтраки · зал и с собой",
+      categoryLabel: "Завтраки с 11:00",
       name: "Сырники со сгущёнкой и лаймом",
       price: 560,
       weight: "250 г",
@@ -395,22 +395,9 @@ window.GRILIERA_DATA = {
       ]
     },
     {
-      id: "breakfast-english",
-      category: "breakfast",
-      categoryLabel: "Завтраки · зал и с собой",
-      name: "Большой английский завтрак",
-      price: 590,
-      weight: "380 г",
-      badge: "Сытное утро",
-      tags: ["morning", "budget"],
-      img: "assets/img/uploaded/english-breakfast.jpg",
-      desc: "Два яйца глазунья, поджаристая колбаска гриль, бекон с шампиньонами, два золотистых хашбрауна, свежие томаты, огурец и хрустящий салат.",
-      modifiers: []
-    },
-    {
       id: "breakfast-omelet-salmon",
       category: "breakfast",
-      categoryLabel: "Завтраки · зал и с собой",
+      categoryLabel: "Завтраки с 11:00",
       name: "Омлет с лососем и творожным сыром",
       price: 660,
       weight: "290 г",
@@ -424,8 +411,8 @@ window.GRILIERA_DATA = {
     // --- ПАСТА ---
     {
       id: "pasta-carbonara",
-      category: "pasta",
-      categoryLabel: "Паста",
+      category: "pasta_salads",
+      categoryLabel: "Паста и салаты",
       name: "Паста Карбонара",
       price: 690,
       weight: "310 г",
@@ -437,8 +424,8 @@ window.GRILIERA_DATA = {
     },
     {
       id: "pasta-chicken-mush",
-      category: "pasta",
-      categoryLabel: "Паста",
+      category: "pasta_salads",
+      categoryLabel: "Паста и салаты",
       name: "Паста с курицей и грибами",
       price: 690,
       weight: "310 г",
@@ -452,8 +439,8 @@ window.GRILIERA_DATA = {
     // --- САЛАТЫ ---
     {
       id: "salad-eggplant",
-      category: "salads",
-      categoryLabel: "Закуски и салаты",
+      category: "pasta_salads",
+      categoryLabel: "Паста и салаты",
       name: "Хрустящие баклажаны с томатами",
       price: 590,
       weight: "230 г",
@@ -465,8 +452,8 @@ window.GRILIERA_DATA = {
     },
     {
       id: "salad-caesar-shrimp",
-      category: "salads",
-      categoryLabel: "Закуски и салаты",
+      category: "pasta_salads",
+      categoryLabel: "Паста и салаты",
       name: "Цезарь с тигровыми креветками",
       price: 710,
       weight: "230 г",
@@ -478,8 +465,8 @@ window.GRILIERA_DATA = {
     },
     {
       id: "salad-caesar-chicken",
-      category: "salads",
-      categoryLabel: "Закуски и салаты",
+      category: "pasta_salads",
+      categoryLabel: "Паста и салаты",
       name: "Салат Цезарь с куриным филе",
       price: 640,
       weight: "230 г",
@@ -491,8 +478,8 @@ window.GRILIERA_DATA = {
     },
     {
       id: "salad-greek",
-      category: "salads",
-      categoryLabel: "Закуски и салаты",
+      category: "pasta_salads",
+      categoryLabel: "Паста и салаты",
       name: "Греческий салат",
       price: 540,
       weight: "230 г",
@@ -504,57 +491,62 @@ window.GRILIERA_DATA = {
     }
   ],
 
-  // Полный лист позиций зала (чтобы ВСЁ реальное бумажное меню можно было заказать напрямую)
+  // Полный список позиций для заказа по категориям
   hallLedger: [
     {
-      groupTitle: "Утренние завтраки зала",
+      groupTitle: "Завтраки с 11:00 и супы",
+      category: "breakfast",
       items: [
-        { id: "hl-porridge", name: "Овсяная каша с бананом или яблоком", note: "Тёплый завтрак с фруктами на выбор", price: 490 },
-        { id: "hl-toast-ham", name: "Тост с ветчиной и яйцом пашот", note: "Хрустящий хлеб, ветчина и нежный пашот", price: 490 },
-        { id: "hl-fried-eggs", name: "Глазунья со свежими овощами", note: "Яйца, огурец, томаты и зелень", price: 490 },
-        { id: "hl-omelet-bacon", name: "Омлет с хрустящим беконом и грибами", note: "Сытный горячий омлет", price: 560 },
-        { id: "hl-omelet-shrimp", name: "Омлет с креветками и авокадо", note: "Нежный омлет со свежим авокадо", price: 660 },
-        { id: "hl-toast-salmon", name: "Тост с лососем, пашот и сальсой Верде", note: "Авторская подача шефа", price: 660 }
+        { id: "hl-english", name: "Большой английский завтрак", note: "Два яйца, колбаска гриль, бекон с грибами, хашбрауны и овощи", price: 590, category: "breakfast" },
+        { id: "hl-porridge", name: "Овсяная каша с бананом или яблоком", note: "Тёплый завтрак с фруктами на выбор", price: 490, category: "breakfast" },
+        { id: "hl-toast-ham", name: "Тост с ветчиной и яйцом пашот", note: "Хрустящий хлеб, ветчина и нежный пашот", price: 490, category: "breakfast" },
+        { id: "hl-fried-eggs", name: "Глазунья со свежими овощами", note: "Яйца, огурец, томаты и зелень", price: 490, category: "breakfast" },
+        { id: "hl-omelet-bacon", name: "Омлет с хрустящим беконом и грибами", note: "Сытный горячий омлет", price: 560, category: "breakfast" },
+        { id: "hl-omelet-shrimp", name: "Омлет с креветками и авокадо", note: "Нежный омлет со свежим авокадо", price: 660, category: "breakfast" },
+        { id: "hl-toast-salmon", name: "Тост с лососем, пашот и сальсой Верде", note: "Авторская подача шефа", price: 660, category: "breakfast" },
+        { id: "hl-soup-ch", name: "Домашний куриный суп", note: "Горячий бульон с лапшой и курицей", price: 490, category: "breakfast" },
+        { id: "hl-soup-ty", name: "Том-ям с морепродуктами", note: "Остро-пряный хит на кокосовом молоке", price: 690, category: "breakfast" },
+        { id: "hl-borsch", name: "Борщ и Солянка дня", note: "Домашние супы по меню дня", price: null, category: "breakfast" }
       ]
     },
     {
-      groupTitle: "Френч-доги в дорогу, супы и авторские позиции",
+      groupTitle: "Френч-доги, бургеры, закуски и пицца",
+      category: "burgers",
       items: [
-        { id: "hl-hd-ch", name: "Френч-дог с курицей", note: "Удобно взять за руль или из OZON", price: 380 },
-        { id: "hl-hd-bf", name: "Френч-дог с говядиной", note: "Сочная колбаска и горячая булка", price: 420 },
-        { id: "hl-soup-ch", name: "Домашний куриный суп", note: "Горячий бульон с лапшой и курицей", price: 490 },
-        { id: "hl-soup-ty", name: "Том-ям с морепродуктами", note: "Остро-пряный хит на кокосовом молоке", price: 690 },
-        { id: "hl-burger-ribs", name: "Бургер с рёберным мясом (хит зала)", note: "Особо отмечен гостями на Яндекс Картах", price: 770 },
-        { id: "hl-burger-blue", name: "Бургер блючиз", note: "Мраморная котлета и сыр с голубой плесенью", price: 770 },
-        { id: "hl-burger-xxl", name: "Бургер XXL", note: "Двойная порция мраморной говядины", price: 870 },
-        { id: "hl-pizza-shrimp", name: "Пицца с креветкой", note: "480 г · сочные креветки на сливочном тесте", price: 860 },
-        { id: "hl-pizza-caesar", name: "Пицца Цезарь", note: "480 г · с хрустящим айсбергом и курицей", price: 790 },
-        { id: "hl-pizza-veg", name: "Пицца овощная", note: "480 г · сезонные овощи и моцарелла", price: 690 }
+        { id: "hl-hd-ch", name: "Френч-дог с курицей", note: "Удобно взять за руль или из OZON", price: 380, category: "burgers" },
+        { id: "hl-hd-bf", name: "Френч-дог с говядиной", note: "Сочная колбаска и горячая булка", price: 420, category: "burgers" },
+        { id: "hl-burger-ribs", name: "Бургер с рёберным мясом (хит зала)", note: "Особо отмечен гостями на Яндекс Картах", price: 770, category: "burgers" },
+        { id: "hl-burger-blue", name: "Бургер блючиз", note: "Мраморная котлета и сыр с голубой плесенью", price: 770, category: "burgers" },
+        { id: "hl-burger-xxl", name: "Бургер XXL", note: "Двойная порция мраморной говядины", price: 870, category: "burgers" },
+        { id: "hl-fries-box", name: "Сырные палочки / фри / наггетсы / фри-бокс", note: "Горячие закуски к бургерам, пицце и в дорогу", price: null, category: "burgers" },
+        { id: "hl-pizza-shrimp", name: "Пицца с креветкой", note: "480 г · сочные креветки на сливочном тесте", price: 860, category: "pizza" },
+        { id: "hl-pizza-caesar", name: "Пицца Цезарь", note: "480 г · с хрустящим айсбергом и курицей", price: 790, category: "pizza" },
+        { id: "hl-pizza-veg", name: "Пицца овощная", note: "480 г · сезонные овощи и моцарелла", price: 690, category: "pizza" }
       ]
     },
     {
-      groupTitle: "Дополнительные пасты и салаты зала",
+      groupTitle: "Дополнительные пасты и салаты",
+      category: "pasta_salads",
       items: [
-        { id: "hl-pasta-shrimp", name: "Паста с креветками", note: "В сливочно-чесночном соусе", price: 760 },
-        { id: "hl-pasta-sea", name: "Паста с морепродуктами", note: "Морской коктейль и пармезан", price: 760 },
-        { id: "hl-pasta-bacon", name: "Паста с беконом и томатами", note: "Насыщенный томатно-сливочный вкус", price: 760 },
-        { id: "hl-pasta-salmon", name: "Паста с лососем и брокколи", note: "Сливочный соус и филе лосося", price: 760 },
-        { id: "hl-pasta-ribs", name: "Паста с рёберным мясом", note: "Томлёная говядина с пастой", price: 760 },
-        { id: "hl-sal-veg", name: "Овощной салат с йогуртовой заправкой", note: "Лёгкий свежий микс", price: 490 },
-        { id: "hl-sal-green", name: "Большой зелёный салат", note: "Авокадо, брокколи и свежая зелень", price: 710 },
-        { id: "hl-sal-bulgur", name: "Салат с булгуром и курицей", note: "Питательный салат на обед", price: 710 },
-        { id: "hl-sal-salmon", name: "Салат с лососем и авокадо", note: "В яркой цитрусовой заправке", price: 710 }
+        { id: "hl-pasta-shrimp", name: "Паста с креветками", note: "В сливочно-чесночном соусе", price: 760, category: "pasta_salads" },
+        { id: "hl-pasta-sea", name: "Паста с морепродуктами", note: "Морской коктейль и пармезан", price: 760, category: "pasta_salads" },
+        { id: "hl-pasta-bacon", name: "Паста с беконом и томатами", note: "Насыщенный томатно-сливочный вкус", price: 760, category: "pasta_salads" },
+        { id: "hl-pasta-salmon", name: "Паста с лососем и брокколи", note: "Сливочный соус и филе лосося", price: 760, category: "pasta_salads" },
+        { id: "hl-pasta-ribs", name: "Паста с рёберным мясом", note: "Томлёная говядина с пастой", price: 760, category: "pasta_salads" },
+        { id: "hl-sal-veg", name: "Овощной салат с йогуртовой заправкой", note: "Лёгкий свежий микс", price: 490, category: "pasta_salads" },
+        { id: "hl-sal-green", name: "Большой зелёный салат", note: "Авокадо, брокколи и свежая зелень", price: 710, category: "pasta_salads" },
+        { id: "hl-sal-bulgur", name: "Салат с булгуром и курицей", note: "Питательный салат на обед", price: 710, category: "pasta_salads" },
+        { id: "hl-sal-salmon", name: "Салат с лососем и авокадо", note: "В яркой цитрусовой заправке", price: 710, category: "pasta_salads" }
       ]
     },
     {
-      groupTitle: "Мангал, закуски и напитки (наличие и вес — при заказе)",
+      groupTitle: "Кофе на песке, чай и гриль на огне",
+      category: "drinks",
       items: [
-        { id: "hl-coffee-sand", name: "Кофе на горячем песке", note: "Тот самый кофе в турке, ради которого сворачивают с А-121", price: null },
-        { id: "hl-tea-pot", name: "Листовой чай в чайнике / с собой", note: "Подаётся в зале и навынос в стакане", price: null },
-        { id: "hl-salmon-fire", name: "Стейк лосося на открытом огне", note: "Из раздела «Мангал», готовим под заказ", price: null },
-        { id: "hl-veg-fire", name: "Овощи гриль и картофель бейби на огне", note: "Идеальный гарнир к шашлыку и люля", price: null },
-        { id: "hl-fries-box", name: "Сырные палочки / фри / наггетсы / фри-бокс", note: "Горячие закуски к пицце и в дорогу", price: null },
-        { id: "hl-borsch", name: "Борщ и Солянка дня", note: "Домашние первые блюда (наличие уточняем при подтверждении)", price: null }
+        { id: "hl-coffee-sand", name: "Кофе на горячем песке", note: "Тот самый кофе в турке, ради которого сворачивают с А-121", price: null, category: "drinks" },
+        { id: "hl-tea-pot", name: "Листовой чай в чайнике / с собой", note: "Подаётся в зале и навынос в стакане", price: null, category: "drinks" },
+        { id: "hl-salmon-fire", name: "Стейк лосося на открытом огне", note: "Из раздела «Мангал», готовим под заказ", price: null, category: "mangal" },
+        { id: "hl-veg-fire", name: "Овощи гриль и картофель бейби на огне", note: "Гарнир с дымком к шашлыку и люля", price: null, category: "mangal" }
       ]
     }
   ],
@@ -571,9 +563,9 @@ window.GRILIERA_DATA = {
     },
     {
       id: "combo-morning-skotnoe",
-      tag: "Утренний ритуал",
-      title: "Завтрак в Скотном + Кофе на песке",
-      desc: "Сырники со сгущёнкой и лаймовой цедрой + ароматный хачапури по-аджарски к утреннему чаю или в дорогу.",
+      tag: "Завтрак с 11:00",
+      title: "Сырники в Скотном + Хачапури к чаю",
+      desc: "Сырники со сгущёнкой и лаймовой цедрой + ароматный хачапури по-аджарски к чаю или кофе на песке.",
       price: 1250,
       oldPrice: null,
       img: "assets/img/uploaded/syrniki.jpg"

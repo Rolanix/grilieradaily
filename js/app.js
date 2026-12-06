@@ -11,7 +11,6 @@
 
   const state = {
     category: "all",
-    mood: "all",
     search: "",
     zoneId: localStorage.getItem(ZONE_KEY) || "aleksandr",
     fulfillment: "delivery", // "delivery" | "pickup"
@@ -23,7 +22,7 @@
     {
       dishId: "khachapuri",
       img: "assets/img/uploaded/khachapuri-hero.jpg",
-      tag: "Тёплый зал и терраса",
+      tag: "Тёплый зал с панорамными окнами",
       title: "Хачапури по-аджарски на доске",
       desc: "Тягучая моцарелла и фета, сливочное масло, деревенский желток и хрустящие бортики из печи.",
       price: "690 ₽",
@@ -32,7 +31,7 @@
     {
       dishId: "burger-julienne",
       img: "assets/img/menu/burger-julienne.jpg",
-      tag: "Рейтинг 100% на Яндекс Еде",
+      tag: "Хит доставки",
       title: "Бургер с грибным жюльеном",
       desc: "Мраморная котлета с открытого мангала, сливочно-грибной жюльен и воздушная булочка бриошь.",
       price: "710 ₽",
@@ -50,7 +49,7 @@
     {
       dishId: "pizza-salmon",
       img: "assets/img/menu/pizza-salmon.jpg",
-      tag: "Авторский рецепт шефа",
+      tag: "Фирменный рецепт шефа",
       title: "Пицца с лососем и лаймом",
       desc: "Филе лосося, брокколи аль денте, два сыра, устричный соус и свежая цедра лайма.",
       price: "860 ₽",
@@ -98,9 +97,15 @@
     checkoutAddressInput: document.getElementById("checkoutAddressInput"),
     pickupTimeSelect: document.getElementById("pickupTimeSelect"),
     pickupNoteInput: document.getElementById("pickupNoteInput"),
+    customerNameInput: document.getElementById("customerNameInput"),
     customerPhoneInput: document.getElementById("customerPhoneInput"),
     paymentSelect: document.getElementById("paymentSelect"),
     orderCommentInput: document.getElementById("orderCommentInput"),
+    consentCheckbox: document.getElementById("consentCheckbox"),
+    openPrivacyCartBtn: document.getElementById("openPrivacyCartBtn"),
+    openPrivacyFooterBtn: document.getElementById("openPrivacyFooterBtn"),
+    privacyModal: document.getElementById("privacyModal"),
+    closePrivacyModalBtn: document.getElementById("closePrivacyModalBtn"),
     orderReceiptBox: document.getElementById("orderReceiptBox"),
     receiptNumber: document.getElementById("receiptNumber"),
     receiptSummary: document.getElementById("receiptSummary"),
@@ -164,7 +169,7 @@
     const hour = new Date().getHours();
     const isOpen = hour >= DATA.business.openHour && hour < DATA.business.closeHour;
     if (isOpen) {
-      els.kitchenStatus.textContent = "Кухня открыта · 11:00–22:00 · Выдача от 15 мин";
+      els.kitchenStatus.textContent = "Кухня открыта · 11:00–22:00 · Готовим 25–35 мин";
       els.kitchenStatus.classList.remove("is-closed");
     } else {
       els.kitchenStatus.textContent = "Сейчас кухня отдыхает · Предзаказ на завтра с 11:00";
@@ -209,7 +214,6 @@
     const tokens = qRaw ? qRaw.split(/\s+/).map(stemRuWord).filter(Boolean) : [];
     return DATA.dishes.filter((dish) => {
       if (state.category !== "all" && dish.category !== state.category) return false;
-      if (state.mood !== "all" && (!dish.tags || !dish.tags.includes(state.mood))) return false;
       if (tokens.length) {
         const hay = normalizeSearchText(`${dish.name} ${dish.desc} ${dish.categoryLabel} ${dish.keywords || ""}`);
         const ok = tokens.every((tok) => hay.includes(tok));
@@ -217,6 +221,25 @@
       }
       return true;
     });
+  }
+
+  function getFilteredLedgerGroups() {
+    const qRaw = normalizeSearchText(state.search).trim();
+    const tokens = qRaw ? qRaw.split(/\s+/).map(stemRuWord).filter(Boolean) : [];
+    return DATA.hallLedger
+      .map((group) => {
+        const items = group.items.filter((item) => {
+          const itemCat = item.category || group.category;
+          if (state.category !== "all" && itemCat !== state.category) return false;
+          if (tokens.length) {
+            const hay = normalizeSearchText(`${item.name} ${item.note} ${group.groupTitle}`);
+            return tokens.every((tok) => hay.includes(tok));
+          }
+          return true;
+        });
+        return { groupTitle: group.groupTitle, items };
+      })
+      .filter((g) => g.items.length > 0);
   }
 
   function getDishQtyInCart(dishId) {
@@ -227,7 +250,10 @@
 
   function renderMenuGrid() {
     const list = getFilteredDishes();
-    if (!list.length) {
+    const ledgerGroups = getFilteredLedgerGroups();
+
+    if (!list.length && !ledgerGroups.length) {
+      els.menuGrid.style.display = "grid";
       els.menuGrid.innerHTML = `
         <div style="grid-column:1/-1; padding:42px; text-align:center; background:var(--bg-ivory); border-radius:16px; border:1px solid var(--border-light);">
           <p style="margin:0 0 12px; font-family:var(--font-serif); font-size:1.6rem;">По вашему запросу ничего не нашлось</p>
@@ -238,17 +264,23 @@
       if (resetBtn) {
         resetBtn.addEventListener("click", () => {
           state.category = "all";
-          state.mood = "all";
           state.search = "";
           els.menuSearchInput.value = "";
-          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.mood === "all"));
           renderCategories();
           renderMenuGrid();
+          renderHallLedger();
         });
       }
       return;
     }
 
+    if (!list.length) {
+      els.menuGrid.style.display = "none";
+      els.menuGrid.innerHTML = "";
+      return;
+    }
+
+    els.menuGrid.style.display = "grid";
     els.menuGrid.innerHTML = list
       .map((dish) => {
         const qty = getDishQtyInCart(dish.id);
@@ -294,7 +326,17 @@
   }
 
   function renderHallLedger() {
-    els.hallLedgerGrid.innerHTML = DATA.hallLedger
+    const ledgerSection = document.getElementById("hallLedgerSection");
+    const groups = getFilteredLedgerGroups();
+    if (!groups.length) {
+      if (ledgerSection) ledgerSection.style.display = "none";
+      return;
+    }
+    if (ledgerSection) {
+      ledgerSection.style.display = "block";
+      ledgerSection.style.marginTop = getFilteredDishes().length ? "48px" : "24px";
+    }
+    els.hallLedgerGrid.innerHTML = groups
       .map((group) => {
         const rows = group.items
           .map((item) => {
@@ -507,7 +549,7 @@
       els.footDeliveryLabel.textContent = "Самовывоз (А-121 / OZON)";
       els.footDeliveryCost.textContent = "0 ₽";
       els.deliveryProgressBox.innerHTML = `
-        <strong>Режим «Заберу по пути»:</strong> приготовим ко времени, соберём в термопакет. Без минимальной суммы заказа.
+        <strong>Режим «Заберу по пути»:</strong> готовим за 25–35 мин или к нужному времени. Без минимальной суммы заказа.
       `;
     } else {
       els.footDeliveryLabel.textContent = `Доставка (${t.zone.short})`;
@@ -517,8 +559,8 @@
       const pct = Math.min(100, Math.round((t.subtotal / t.zone.freeFrom) * 100));
       els.deliveryProgressBox.innerHTML =
         remain === 0 && t.count > 0
-          ? `<strong>Отлично!</strong> Бесплатная доставка в «${t.zone.short}» активирована.`
-          : `До бесплатной доставки в <strong>${t.zone.short}</strong> осталось <strong>${formatRub(remain)}</strong> (обычно ${t.zone.fee} ₽).
+          ? `<strong>Отлично!</strong> Бесплатная доставка в «${t.zone.short}» (40–60 мин) активирована.`
+          : `Доставка 40–60 мин. До бесплатной в <strong>${t.zone.short}</strong> осталось <strong>${formatRub(remain)}</strong> (обычно ${t.zone.fee} ₽).
              <div class="progress-bar"><div class="progress-bar__fill" style="width:${pct}%"></div></div>`;
     }
 
@@ -580,9 +622,27 @@
     els.dishModal.setAttribute("aria-hidden", "true");
     els.zoneModal.classList.remove("is-open");
     els.zoneModal.setAttribute("aria-hidden", "true");
+    els.privacyModal.classList.remove("is-open");
+    els.privacyModal.setAttribute("aria-hidden", "true");
     els.mobileNav.classList.remove("is-open");
     els.mobileNav.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+  }
+
+  function openPrivacyModal() {
+    openBackdrop();
+    els.privacyModal.classList.add("is-open");
+    els.privacyModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closePrivacyModal() {
+    els.privacyModal.classList.remove("is-open");
+    els.privacyModal.setAttribute("aria-hidden", "true");
+    const cartOpen = els.cartDrawer.classList.contains("is-open");
+    if (!cartOpen) {
+      els.backdrop.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
   }
 
   function openCart(presetMode) {
@@ -686,18 +746,35 @@
     els.dishModal.setAttribute("aria-hidden", "false");
   }
 
+  function formatRuPhone(raw) {
+    let digits = String(raw || "").replace(/\D/g, "");
+    if (!digits) return "";
+    if (digits[0] === "8") digits = "7" + digits.slice(1);
+    if (digits[0] !== "7") digits = "7" + digits;
+    digits = digits.slice(0, 11);
+    let res = "+7";
+    if (digits.length > 1) res += " (" + digits.slice(1, 4);
+    if (digits.length >= 4) res += ")";
+    if (digits.length > 4) res += " " + digits.slice(4, 7);
+    if (digits.length > 7) res += "-" + digits.slice(7, 9);
+    if (digits.length > 9) res += "-" + digits.slice(9, 11);
+    return res;
+  }
+
   function buildOrderText(orderNum) {
     const t = computeCartTotals();
+    const name = els.customerNameInput.value.trim();
     const phone = els.customerPhoneInput.value.trim();
+    const clientStr = name ? `${name}, ${phone}` : phone;
     const payment = els.paymentSelect.value;
     const comment = els.orderCommentInput.value.trim();
 
     const lines = [
       `🔥 Заказ #${orderNum} — Грильера Дейли`,
       state.fulfillment === "delivery"
-        ? `🚚 Доставка: ${t.zone.name}${els.checkoutAddressInput.value.trim() ? `, ${els.checkoutAddressInput.value.trim()}` : ""}`
+        ? `🚚 Доставка (40–60 мин): ${t.zone.name}${els.checkoutAddressInput.value.trim() ? `, ${els.checkoutAddressInput.value.trim()}` : ""}`
         : `🚗 Самовывоз (по пути): ${els.pickupTimeSelect.value}${els.pickupNoteInput.value.trim() ? ` (${els.pickupNoteInput.value.trim()})` : ""}`,
-      `📞 Клиент: ${phone}`,
+      `📞 Клиент: ${clientStr}`,
       `💳 Оплата: ${payment}`,
       "",
       "Состав заказа:"
@@ -727,10 +804,17 @@
       return;
     }
 
-    const phone = els.customerPhoneInput.value.trim();
-    if (phone.length < 6) {
+    const name = els.customerNameInput.value.trim();
+    if (name.length < 2) {
+      els.customerNameInput.focus();
+      showToast("Укажите ваше имя");
+      return;
+    }
+
+    const phoneDigits = els.customerPhoneInput.value.replace(/\D/g, "");
+    if (phoneDigits.length !== 11) {
       els.customerPhoneInput.focus();
-      showToast("Укажите имя или телефон для подтверждения заказа");
+      showToast("Введите полный номер телефона: +7 (___) ___-__-__");
       return;
     }
 
@@ -740,10 +824,16 @@
       return;
     }
 
+    if (!els.consentCheckbox.checked) {
+      els.consentCheckbox.focus();
+      showToast("Поставьте галочку согласия на обработку персональных данных");
+      return;
+    }
+
     const orderNum = "GD-" + Math.floor(1000 + Math.random() * 9000);
     const summaryText = buildOrderText(orderNum);
 
-    els.receiptNumber.textContent = `Заказ #${orderNum}`;
+    els.receiptNumber.textContent = `Заявка #${orderNum} · осталось нажать кнопку отправки`;
     els.receiptSummary.textContent = summaryText;
 
     const encoded = encodeURIComponent(summaryText);
@@ -753,7 +843,7 @@
     els.checkoutForm.style.display = "none";
     els.cartFooter.style.display = "none";
     els.orderReceiptBox.style.display = "block";
-    showToast("Заказ сформирован — отправьте его в Telegram или WhatsApp");
+    showToast("Почти готово! Нажмите кнопку ниже, чтобы отправить заказ на кухню");
   }
 
   // Event Wiring
@@ -796,21 +886,32 @@
     state.category = btn.dataset.cat;
     renderCategories();
     renderMenuGrid();
-  });
-
-  document.querySelectorAll(".mode-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.mood = btn.dataset.mood;
-      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-      renderMenuGrid();
-    });
+    renderHallLedger();
   });
 
   els.menuSearchInput.addEventListener("input", (e) => {
     state.search = e.target.value;
     renderMenuGrid();
+    renderHallLedger();
   });
+
+  els.customerPhoneInput.addEventListener("input", (e) => {
+    e.target.value = formatRuPhone(e.target.value);
+  });
+
+  els.customerPhoneInput.addEventListener("keydown", (e) => {
+    if (e.key !== "Backspace") return;
+    const val = els.customerPhoneInput.value;
+    if (els.customerPhoneInput.selectionStart === val.length && /\D$/.test(val) && val.length > 2) {
+      e.preventDefault();
+      const digits = val.replace(/\D/g, "").slice(0, -1);
+      els.customerPhoneInput.value = digits.length <= 1 ? "" : formatRuPhone(digits);
+    }
+  });
+
+  els.openPrivacyCartBtn.addEventListener("click", openPrivacyModal);
+  els.openPrivacyFooterBtn.addEventListener("click", openPrivacyModal);
+  els.closePrivacyModalBtn.addEventListener("click", closePrivacyModal);
 
   els.menuGrid.addEventListener("click", (e) => {
     const actionBtn = e.target.closest("[data-action]");
@@ -926,7 +1027,13 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeAllOverlays();
+    if (e.key === "Escape") {
+      if (els.privacyModal.classList.contains("is-open")) {
+        closePrivacyModal();
+      } else {
+        closeAllOverlays();
+      }
+    }
   });
 
   // Init
